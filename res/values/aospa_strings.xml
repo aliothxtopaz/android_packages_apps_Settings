@@ -277,4 +277,7 @@
     <string name="show_clipboard_overlay_title">Show clipboard overlay</string>
     <string name="show_clipboard_overlay_summary">Show an overlay in the left bottom corner of the screen when something is copied to the clipboard</string>
 
+    <!-- Separate ringtone/notification volume -->
+    <string name="volume_separate_notification_title">Separate ring and notification volume</string>
+
 </resources>

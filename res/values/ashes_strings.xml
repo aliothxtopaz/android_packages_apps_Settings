@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2024 Ashes
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- Ashes Maintainer -->
+    <string name="ashes_maintainer">Maintainer</string>
+
+    <!-- Ashes Version -->
+    <string name="ashes_version">Ashes version</string>
+
+    <!-- CodeLinaro Revision -->
+    <string name="codelinaro_revision">CodeLinaro Revision</string>
+
+    <!-- Running services - Background processes tab -->
+    <string name="background_processes_settings_title">Background processes</string>
+
+    <!-- Private DNS -->
+    <string name="private_dns_mode_cloudflare" translatable="false">Cloudflare DNS</string>
+    <string name="private_dns_hostname_cloudflare" translatable="false">one.one.one.one</string>
+
+    <string name="private_dns_mode_adguard" translatable="false">AdGuard DNS</string>
+    <string name="private_dns_hostname_adguard" translatable="false">dns.adguard.com</string>
+
+    <string name="private_dns_mode_google" translatable="false">Google DNS</string>
+    <string name="private_dns_hostname_google" translatable="false">dns.google</string>
+
+    <!-- Radio Info -->
+    <string name="radio_info_title">Radio info</string>
+    <string name="radio_info_summary">Device network testing menu</string>
+
+
+    <!-- Dashboard -->
+    <string name="rv_dashboard_greet_default">What are you looking for?</string>
+    <string name="rv_dashboard_greet1">What are you looking for?</string>
+    <string name="rv_dashboard_greet2">Looking for something?</string>
+    <string name="rv_dashboard_greet3">Need to change anything?</string>
+    <string name="rv_dashboard_greet4">Search for something?</string>
+    <string name="rv_dashboard_greet5">Need anything?</string>
+    <string name="rv_dashboard_greet6">Let\'s do something cool</string>
+    <string name="rv_dashboard_greet7">Got something to change?</string>
+    <string name="rv_dashboard_greet8">Say hi, to the world?</string>
+    <string name="rv_dashboard_greet9">Hi, welcome to mnmlist</string>
+    <string name="rv_dashboard_greet10">Tweak your device here!</string>
+    <string name="rv_dashboard_greet11">Try to find something?</string>
+    <string name="rv_dashboard_greet12">Hey, There i\'am using rvroid</string>
+    <string name="rv_dashboard_device">About phone</string>
+    <string name="rv_dashboard_account">Account</string>
+    <string name="rv_dashboard_account_summary">Manage all user profile available in this device here</string>
+    <string name="rv_dashboard_network">Connectivity</string>
+    <string name="rv_dashboard_portable_hotspot">Portable hotspot</string>
+    <string name="rv_dashboard_conectivity">Devices</string>    
+    <string name="rv_dashboard_display">Display</string>
+    <string name="rv_dashboard_battery">Battery</string>
+    <string name="rv_dashboard_sound">Sound</string>
+    <string name="rv_dashboard_apps">Apps</string>
+    <string name="rv_dashboard_notif">Notifications</string>
+    <string name="rv_dashboard_storage">Storage</string>
+    <string name="rv_dashboard_privacy">Privacy</string>    
+    <string name="rv_dashboard_location">Location</string>
+    <string name="rv_dashboard_security">Security</string>
+    <string name="rv_dashboard_accessibility">Accessibility</string>
+    <string name="rv_dashboard_system">Other</string>    
+    <string name="rv_dashboard_wellbeing">Digital Wellbeing</string>
+    <string name="rv_dashboard_support">Support</string>
+
+    <!-- Firmware Ui -->
+    <string name="rv_fw_general">General Information</string>
+    <string name="rv_fw_info">Android Information</string>
+    <string name="firmware_info">Firmware Information</string>
+    <string name="rv_firmware_brand">Ashes˚</string>
+    <string name="rv_firmware_desc">Long Term Use</string>
+    <string name="build_date">Build date</string>
+    <string name="about_device_name">Device</string>
+     <!-- SELinux Status -->
+     <string name="selinux_status">SELinux status</string>
+     <string name="selinux_status_disabled">Disabled</string>
+     <string name="selinux_status_permissive">Permissive</string>
+     <string name="selinux_status_enforcing">Enforcing</string>
+
+         <!-- Force LTE_CA -->
+    <string name="force_lte_ca">Force LTE CA</string>
+    <string name="force_lte_ca_summary">Force LTE carrier aggregation to work</string>
+    <!-- Per-app volume control -->
+    <string name="app_volume">App Volume</string>
+    <string name="app_volume_title">Per-app volume control</string>
+    <string name="app_volume_summary">Allow to set different volume levels for each app</string>
+</resources>

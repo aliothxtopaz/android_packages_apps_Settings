@@ -15,7 +15,6 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 
-import org.json.JSONObject;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserFactory;
 
@@ -97,25 +96,16 @@ public class KeyboxDataPreference extends Preference {
             while ((line = reader.readLine()) != null) {
                 sb.append(line).append('\n');
             }
-            List<Keybox> keyboxes = parseXml(sb.toString().replace("\uFEFF", ""));
-            if (keyboxes == null) {
+            String xml = sb.toString().replace("\uFEFF", "");
+            if (parseXml(xml) == null) {
                 showToast(R.string.keybox_invalid_xml);
                 return;
             }
 
-            JSONObject jsonObject = new JSONObject();
-            for (Keybox keybox : keyboxes) {
-                jsonObject.put(keybox.algorithm + ".PRIV", keybox.privateKey);
-                for (int i = 0; i < keybox.certificates.size(); i++) {
-                    jsonObject.put(keybox.algorithm + ".CERT_" + (i + 1),
-                            keybox.certificates.get(i));
-                }
-            }
-
-            String jsonString = jsonObject.toString();
-            Settings.Secure.putString(getContext().getContentResolver(), SECURE_KEY, jsonString);
+            // KeyProviderManager parses the raw keybox XML straight from this setting.
+            Settings.Secure.putString(getContext().getContentResolver(), SECURE_KEY, xml);
             showToast(R.string.keybox_file_loaded);
-            callChangeListener(jsonString);
+            callChangeListener(xml);
         } catch (IOException e) {
             Log.e(TAG, "Failed to read XML file", e);
             showToast(R.string.keybox_file_read_failed);

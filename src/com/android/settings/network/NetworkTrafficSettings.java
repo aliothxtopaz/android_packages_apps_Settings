@@ -17,7 +17,7 @@
 
 package com.android.settings.network;
 
-import static android.provider.Settings.System.NETWORK_TRAFFIC_AUTOHIDE;
+import static android.provider.Settings.System.NETWORK_TRAFFIC_AUTOHIDE_THRESHOLD;
 import static android.provider.Settings.System.NETWORK_TRAFFIC_STATE;
 
 import android.content.ContentResolver;
@@ -56,8 +56,9 @@ public class NetworkTrafficSettings extends SettingsPreferenceFragment implement
         mMainPref.setChecked(enabled);
         mMainPref.addOnSwitchChangeListener(this);
 
+        // 0 disables auto hide, anything higher is the inactivity threshold in KB/s.
         final boolean autoHide = Settings.System.getIntForUser(resolver,
-                NETWORK_TRAFFIC_AUTOHIDE, 1, UserHandle.USER_CURRENT) == 1;
+                NETWORK_TRAFFIC_AUTOHIDE_THRESHOLD, 1, UserHandle.USER_CURRENT) > 0;
         mAutoHidePref = (SwitchPreference) findPreference(KEY_AUTOHIDE);
         mAutoHidePref.setChecked(autoHide);
         mAutoHidePref.setOnPreferenceChangeListener(this);
@@ -68,7 +69,8 @@ public class NetworkTrafficSettings extends SettingsPreferenceFragment implement
         if (preference == mAutoHidePref) {
             final boolean value = (Boolean) objValue;
             Settings.System.putIntForUser(getActivity().getContentResolver(),
-                    NETWORK_TRAFFIC_AUTOHIDE, value ? 1 : 0, UserHandle.USER_CURRENT);
+                    NETWORK_TRAFFIC_AUTOHIDE_THRESHOLD, value ? 1 : 0,
+                    UserHandle.USER_CURRENT);
             return true;
         }
         return false;

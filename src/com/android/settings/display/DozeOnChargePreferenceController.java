@@ -39,12 +39,15 @@ public class DozeOnChargePreferenceController extends TogglePreferenceController
     private static final int MY_USER = UserHandle.myUserId();
 
     private final AmbientDisplayConfiguration mConfig;
+    private Preference mPreference;
 
     private final ContentObserver mSettingsObserver = new ContentObserver(
             new Handler(Looper.getMainLooper())) {
         @Override
         public void onChange(boolean selfChange) {
-            updatePreferenceStates();
+            if (mPreference != null) {
+                updateState(mPreference);
+            }
         }
     };
 
@@ -75,6 +78,7 @@ public class DozeOnChargePreferenceController extends TogglePreferenceController
 
     @Override
     public void updateState(Preference preference) {
+        mPreference = preference;
         super.updateState(preference);
         preference.setEnabled(getAvailabilityStatus() == AVAILABLE);
     }

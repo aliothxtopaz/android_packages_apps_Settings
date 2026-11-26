@@ -175,4 +175,58 @@
     <string name="doze_on_charge_title">Always on when charging</string>
     <string name="doze_on_charge_summary">Always show time and info only when the device is plugged in</string>
 
+    <!-- Game Space -->
+    <string name="game_space_title">Game Space</string>
+    <string name="game_space_summary">Enhance your gaming experience</string>
+
+    <!-- Spoofing -->
+    <string name="spoofing_settings_title">Spoofing</string>
+    <string name="spoofing_settings_summary">Device spoofing and Play Integrity settings</string>
+    <string name="spoofing_state_title">Enable spoofing</string>
+    <string name="pif_options_title">Play Integrity</string>
+    <string name="gms_spoofing_enabled_title">Spoof GMS</string>
+    <string name="gms_spoofing_enabled_summary">Spoof the device to pass Play Integrity</string>
+    <string name="pif_json_loader_title">Select PIF JSON file</string>
+    <string name="summary_pif_json_loader">Load a custom PIF fingerprint from a JSON file</string>
+    <string name="update_pif_json_title">Update PIF JSON</string>
+    <string name="summary_update_pif_json">Download and apply the latest PIF fingerprint</string>
+    <string name="show_pif_properties_title">View spoofed properties</string>
+    <string name="summary_show_pif_properties">Show the currently applied PIF values</string>
+    <string name="keybox_data_title">Select keybox XML file</string>
+    <string name="keybox_data_summary">Provide a keybox to spoof key attestation. Tap the delete icon to remove it</string>
+    <string name="keybox_data_cleared">Keybox removed</string>
+    <string name="keybox_invalid_file">Invalid file selected</string>
+    <string name="keybox_invalid_xml">Invalid keybox XML</string>
+    <string name="keybox_file_loaded">Keybox loaded</string>
+    <string name="keybox_file_read_failed">Failed to read the file</string>
+    <string name="per_app_options_title">Per-app spoofing</string>
+    <string name="per_app_spoofing_enabled_title">Enable per-app spoofing</string>
+    <string name="summary_per_app_spoofing_enabled">Spoof the device identity per app</string>
+    <string name="per_app_json_loader_title">Select per-app JSON file</string>
+    <string name="summary_per_app_json_loader">Load per-app spoofing values from a JSON file</string>
+    <string name="spoof_google_title">Spoof Google apps</string>
+    <string name="summary_spoof_google">Spoof the device to a Pixel for some Google apps</string>
+    <string name="gphotos_spoof_switch_title">Unlimited Photos storage</string>
+    <string name="gphotos_spoof_switch_summary">Spoof Google Photos as a Pixel XL</string>
+
+    <!-- Search keywords -->
+    <string name="keywords_spoofing_settings">spoof, pif, keybox, integrity</string>
+    <string name="keywords_pif_json_loader">pif, json, spoof</string>
+    <string name="keywords_update_pif_json">pif, update, json</string>
+    <string name="keywords_show_pif_properties">pif, properties</string>
+    <string name="keywords_gphotos_spoof">photos, backup, google</string>
+    <string name="keywords_per_app_spoofing_json_loader">per-app, spoof, json</string>
+    <string name="keywords_spoof_google">google, spoof</string>
+
+    <!-- Reboot dialog -->
+    <string name="reboot_dialog_title">Reboot required</string>
+    <string name="reboot_dialog_message">This change takes effect after a reboot. Reboot now?</string>
+    <string name="reboot_dialog_confirm">Reboot</string>
+
+    <!-- Network icon toggles -->
+    <string name="show_fourg_icon_title">4G icon</string>
+    <string name="show_fourg_icon_summary">Show 4G instead of LTE in the signal icon</string>
+    <string name="data_disabled_icon_title">Show data disabled icon</string>
+    <string name="data_disabled_icon_summary">Show a cross next to the signal bar when mobile data is disabled</string>
+
 </resources>

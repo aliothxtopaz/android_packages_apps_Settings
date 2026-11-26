@@ -4014,6 +4014,16 @@
                        android:value="@string/menu_key_system"/>
         </activity>
 
+        <activity
+            android:name=".Settings$SpoofingSettingsActivity"
+            android:label="@string/spoofing_settings_title"
+            android:exported="true">
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                       android:value="com.android.settings.arrow.SpoofingSettings"/>
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                       android:value="@string/menu_key_system"/>
+        </activity>
+
         <activity android:name=".support.SupportDashboardActivity"
                   android:label="@string/page_tab_title_support"
                   android:icon="@drawable/ic_homepage_support"

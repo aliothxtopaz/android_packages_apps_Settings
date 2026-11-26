@@ -199,8 +199,8 @@ public class SpoofingSettings extends SettingsPreferenceFragment
     private void updatePropertiesFromUrl() {
         new Thread(() -> {
             try {
-                URL url = new URL("https://raw.githubusercontent.com/RisingOS-staging/"
-                        + "risingOS_wiki/refs/heads/fifteen/spoofing/PlayIntergrity/pif.json");
+                URL url = new URL("https://raw.githubusercontent.com/Lunaris-CLO/"
+                        + "vendor_certification/refs/heads/15/gms_certified_props.json");
                 HttpURLConnection urlConnection = (HttpURLConnection) url.openConnection();
                 try (InputStream inputStream = urlConnection.getInputStream()) {
                     applyPifJson(new String(inputStream.readAllBytes(), StandardCharsets.UTF_8));
@@ -233,7 +233,12 @@ public class SpoofingSettings extends SettingsPreferenceFragment
         JSONObject jsonObject = new JSONObject(json);
         for (Iterator<String> it = jsonObject.keys(); it.hasNext(); ) {
             String key = it.next();
-            SystemProperties.set(PIHOOKS_PREFIX + key, jsonObject.getString(key));
+            String value = jsonObject.getString(key);
+            SystemProperties.set(PIHOOKS_PREFIX + key, value);
+            // Accept the VERSION.-prefixed form used by the certification JSON.
+            if (key.startsWith("VERSION.")) {
+                SystemProperties.set(PIHOOKS_PREFIX + key.substring("VERSION.".length()), value);
+            }
         }
     }
 

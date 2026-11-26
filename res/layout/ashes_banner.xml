@@ -23,27 +23,17 @@
                 android:layout_height="fill_parent"
                 android:scaleType="centerCrop"
                 app:blurred="true" />
-            <ImageView
-                android:layout_gravity="center|top"
-                android:id="@id/icon"
-                android:layout_width="132.0dip"
-                android:layout_height="132.0dip"
-                android:layout_marginTop="20.0dip"
-                android:src="@drawable/ashes_banner"
-                android:tint="@android:color/white"
-                android:textAlignment="center" />
             <TextView
-                android:textSize="14.0sp"
+                android:textSize="28.0sp"
                 android:textStyle="bold"
                 android:textColor="@android:color/white"
-                android:layout_gravity="bottom|center"
+                android:layout_gravity="center"
                 android:id="@+id/banner_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="80.0dip"
-                android:layout_marginBottom="20.0dip"
-                android:text="Ashes"
-                android:alpha="0.7"
+                android:letterSpacing="0.02"
+                android:text="@string/ashes_banner_title"
+                android:alpha="0.9"
                 android:textAlignment="center"
                 android:paddingHorizontal="12.0dip"
                 android:paddingVertical="6.0dip" />

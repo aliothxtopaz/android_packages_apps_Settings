@@ -34,7 +34,9 @@ class AshesPreferenceController(context: Context) : AbstractPreferenceController
             val buildType = getBuildType()
             val majorVersion = getMajorVersion()
             val minorVersion = getMinorVersion()
-            val bannerText = "Ashes | $majorVersion $minorVersion | $buildType"
+            val bannerText = listOf("ProjectAshes", "$majorVersion $minorVersion".trim(), buildType)
+                .filter { it.isNotEmpty() }
+                .joinToString(" | ")
 
             it.findViewById<TextView>(R.id.banner_text)?.text = bannerText
         }

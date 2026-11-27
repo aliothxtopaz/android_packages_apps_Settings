@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The Ashes Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="ashes_on_fire"
+    android:title="@string/ashes_on_fire_title"
+    settings:keywords="@string/keywords_ashes_on_fire">
+
+    <PreferenceScreen
+        android:key="ashes_category_buttons"
+        android:title="@string/ashes_category_buttons"
+        android:summary="@string/ashes_category_buttons_summary">
+
+        <SwitchPreference
+            android:key="volume_rocker_wake"
+            android:title="@string/volume_rocker_wake_title"
+            android:summary="@string/volume_rocker_wake_summary"
+            android:persistent="false" />
+
+        <SwitchPreference
+            android:key="volume_panel_on_left"
+            android:title="@string/volume_panel_on_left_title"
+            android:summary="@string/volume_panel_on_left_summary"
+            android:persistent="false" />
+    </PreferenceScreen>
+
+    <PreferenceScreen
+        android:key="ashes_category_status_bar"
+        android:title="@string/ashes_category_status_bar"
+        android:summary="@string/ashes_category_status_bar_summary">
+
+        <SwitchPreference
+            android:key="double_tap_sleep_gesture"
+            android:title="@string/double_tap_sleep_title"
+            android:summary="@string/double_tap_sleep_summary"
+            android:persistent="false" />
+    </PreferenceScreen>
+
+    <PreferenceScreen
+        android:key="ashes_category_notifications"
+        android:title="@string/ashes_category_notifications"
+        android:summary="@string/ashes_category_notifications_summary">
+
+        <SwitchPreference
+            android:key="notification_sound_vib_screen_on"
+            android:title="@string/notification_sound_vib_screen_on_title"
+            android:summary="@string/notification_sound_vib_screen_on_summary"
+            android:persistent="false" />
+
+        <SwitchPreference
+            android:key="notification_guts_kill_app_button"
+            android:title="@string/notification_guts_kill_app_title"
+            android:summary="@string/notification_guts_kill_app_summary"
+            android:persistent="false" />
+    </PreferenceScreen>
+
+    <PreferenceScreen
+        android:key="ashes_category_gaming"
+        android:title="@string/ashes_category_gaming"
+        android:summary="@string/ashes_category_gaming_summary">
+
+        <SwitchPreference
+            android:key="persist.sys.pixelprops.games"
+            android:title="@string/games_spoof_title"
+            android:summary="@string/games_spoof_summary"
+            android:persistent="false" />
+    </PreferenceScreen>
+
+</PreferenceScreen>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The Ashes Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
+    <string name="ashes_on_fire_title">Ashes on Fire</string>
+    <string name="ashes_on_fire_summary">Buttons, status bar, notifications and gaming tweaks</string>
+    <string name="keywords_ashes_on_fire">ashes, powerhub, gestures, buttons, notifications, gaming</string>
+
+    <string name="ashes_category_buttons">Buttons</string>
+    <string name="ashes_category_buttons_summary">Volume keys, panel position and cursor control</string>
+    <string name="ashes_category_status_bar">Status bar</string>
+    <string name="ashes_category_status_bar_summary">Clock, battery, indicators and gestures</string>
+    <string name="ashes_category_notifications">Notifications</string>
+    <string name="ashes_category_notifications_summary">Heads-up, alerting and notification actions</string>
+    <string name="ashes_category_gaming">Gaming</string>
+    <string name="ashes_category_gaming_summary">Per-game spoofing and tools</string>
+
+    <!-- Buttons -->
+    <string name="volume_rocker_wake_title">Volume keys wake device</string>
+    <string name="volume_rocker_wake_summary">Press a volume key on a sleeping screen to wake the device</string>
+    <string name="volume_panel_on_left_title">Volume panel on left</string>
+    <string name="volume_panel_on_left_summary">Show the volume panel on the left side of the screen</string>
+
+    <!-- Status bar -->
+    <string name="double_tap_sleep_title">Double tap to sleep</string>
+    <string name="double_tap_sleep_summary">Double tap the status bar or lock screen to turn the screen off</string>
+
+    <!-- Notifications -->
+    <string name="notification_sound_vib_screen_on_title">Alert only when screen is off</string>
+    <string name="notification_sound_vib_screen_on_summary">Mute notification sound and vibration while the screen is on</string>
+    <string name="notification_guts_kill_app_title">Kill button in notification options</string>
+    <string name="notification_guts_kill_app_summary">Add a force stop button to the notification long-press panel</string>
+
+    <!-- Gaming -->
+    <string name="games_spoof_title">Game spoofing</string>
+    <string name="games_spoof_summary">Report a supported device model to known games</string>
+</resources>

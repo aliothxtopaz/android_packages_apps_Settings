@@ -51,7 +51,7 @@ public class AshesOnFireSettings extends SettingsPreferenceFragment {
         bindSystemSwitch(Settings.System.VOLUME_PANEL_ON_LEFT, 0);
         bindSystemSwitch(Settings.System.DOUBLE_TAP_SLEEP_GESTURE, 1);
         bindSystemSwitch(Settings.System.DOUBLE_TAP_SLEEP_LOCKSCREEN, 0);
-        bindSystemSwitch(Settings.System.NOTIFICATION_SOUND_VIB_SCREEN_ON, 1);
+        bindSystemSwitch(Settings.System.NOTIFICATION_SOUND_VIB_SCREEN_ON, 1, true);
         bindSystemSwitch(Settings.System.NOTIFICATION_GUTS_KILL_APP_BUTTON, 0);
         bindSystemSwitch(Settings.System.HAPTIC_QS_PULLDOWN, 0);
         bindSystemSwitch(Settings.System.HAPTIC_VOLUME, 0);
@@ -68,14 +68,25 @@ public class AshesOnFireSettings extends SettingsPreferenceFragment {
     }
 
     private void bindSystemSwitch(String key, int defaultValue) {
+        bindSystemSwitch(key, defaultValue, false);
+    }
+
+    /**
+     * @param inverted the key stores the opposite of what the switch label means
+     *                 (e.g. NOTIFICATION_SOUND_VIB_SCREEN_ON is "keep alerting while
+     *                 the screen is on", while the row is "alert only when it is off").
+     */
+    private void bindSystemSwitch(String key, int defaultValue, boolean inverted) {
         SwitchPreference preference = findPreference(key);
         if (preference == null) {
             Log.w(TAG, "Missing preference " + key);
             return;
         }
-        preference.setChecked(Settings.System.getInt(getContentResolver(), key, defaultValue) != 0);
+        preference.setChecked((Settings.System.getInt(getContentResolver(), key, defaultValue) != 0)
+                != inverted);
         preference.setOnPreferenceChangeListener((pref, value) -> {
-            Settings.System.putInt(getContentResolver(), key, (Boolean) value ? 1 : 0);
+            final int stored = ((Boolean) value != inverted) ? 1 : 0;
+            Settings.System.putInt(getContentResolver(), key, stored);
             return true;
         });
     }

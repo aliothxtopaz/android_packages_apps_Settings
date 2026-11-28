@@ -220,7 +220,9 @@ public class SystemNavigationGestureSettings extends RadioButtonPickerFragment i
 
     @Override
     protected boolean setDefaultKey(String key) {
-        setCurrentSystemNavigationMode(mOverlayManager, key, false);
+        final boolean hasImmersiveNavigation = Settings.Secure.getInt(getContext().getContentResolver(),
+                Settings.Secure.IMMERSIVE_NAVIGATION, 0) == 1;
+        setCurrentSystemNavigationMode(mOverlayManager, key, hasImmersiveNavigation);
         setIllustrationVideo(mVideoPreference, key);
         setGestureNavigationTutorialDialog(key);
         return true;

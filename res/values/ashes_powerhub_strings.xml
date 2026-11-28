@@ -39,6 +39,8 @@
     <string name="double_tap_sleep_lockscreen_summary">Double tap the lock screen to turn the screen off</string>
     <string name="qs_split_shade_title">Split notification shade</string>
     <string name="qs_split_shade_summary">Show Quick Settings on the left and notifications on the right</string>
+    <string name="hide_screen_capture_status_title">Hide screen capture status</string>
+    <string name="hide_screen_capture_status_summary">Hide the screen record icon and the screen capture privacy chip</string>
 
     <!-- Notifications -->
     <string name="notification_sound_vib_screen_on_title">Alert only when screen is off</string>

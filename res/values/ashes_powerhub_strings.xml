@@ -35,8 +35,10 @@
     <string name="volume_panel_on_left_summary">Show the volume panel on the left side of the screen</string>
 
     <!-- Status bar -->
-    <string name="double_tap_sleep_title">Double tap to sleep</string>
-    <string name="double_tap_sleep_summary">Double tap the status bar or lock screen to turn the screen off</string>
+    <string name="double_tap_sleep_title">Double tap status bar to sleep</string>
+    <string name="double_tap_sleep_summary">Double tap the status bar to turn the screen off</string>
+    <string name="double_tap_sleep_lockscreen_title">Double tap lock screen to sleep</string>
+    <string name="double_tap_sleep_lockscreen_summary">Double tap the lock screen to turn the screen off</string>
 
     <!-- Notifications -->
     <string name="notification_sound_vib_screen_on_title">Alert only when screen is off</string>

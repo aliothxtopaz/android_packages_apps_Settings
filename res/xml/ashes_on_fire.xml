@@ -49,6 +49,13 @@
             android:title="@string/double_tap_sleep_title"
             android:summary="@string/double_tap_sleep_summary"
             android:persistent="false" />
+
+        <SwitchPreference
+            android:icon="@drawable/ic_ashes_double_tap_sleep"
+            android:key="double_tap_sleep_lockscreen"
+            android:title="@string/double_tap_sleep_lockscreen_title"
+            android:summary="@string/double_tap_sleep_lockscreen_summary"
+            android:persistent="false" />
     </PreferenceCategory>
 
     <PreferenceCategory

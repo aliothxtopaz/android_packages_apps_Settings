@@ -50,6 +50,7 @@ public class AshesOnFireSettings extends SettingsPreferenceFragment {
         bindSystemSwitch(Settings.System.VOLUME_ROCKER_WAKE, 0);
         bindSystemSwitch(Settings.System.VOLUME_PANEL_ON_LEFT, 0);
         bindSystemSwitch(Settings.System.DOUBLE_TAP_SLEEP_GESTURE, 1);
+        bindSystemSwitch(Settings.System.DOUBLE_TAP_SLEEP_LOCKSCREEN, 0);
         bindSystemSwitch(Settings.System.NOTIFICATION_SOUND_VIB_SCREEN_ON, 1);
         bindSystemSwitch(Settings.System.NOTIFICATION_GUTS_KILL_APP_BUTTON, 0);
         bindSystemSwitch(Settings.System.HAPTIC_QS_PULLDOWN, 0);

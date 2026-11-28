@@ -92,7 +92,7 @@ public class GroupConnectedBluetoothDevicesController extends BasePreferenceCont
     private Context mPerfCtx;
 
     public GroupConnectedBluetoothDevicesController(Context context) {
-        super(context, KEY_ONE);
+        super(context, KEY_GROUP);
     }
 
     @Override
@@ -130,6 +130,13 @@ public class GroupConnectedBluetoothDevicesController extends BasePreferenceCont
         mGroupList.add(mPreferenceGroupNine);
         mGroupList.add(mPreferenceGroupRemaining);
 
+        // The group categories are placeholders until a device is added; an empty
+        // category still draws its dividers, which shows up as a striped area.
+        mPreferenceGroup.setVisible(false);
+        for (GroupPreferenceCategory group : mGroupList) {
+            group.setVisible(false);
+        }
+
         if (isAvailable()) {
             final Context context = screen.getContext();
             mGroupUtils = new GroupUtils(context);
@@ -148,7 +155,7 @@ public class GroupConnectedBluetoothDevicesController extends BasePreferenceCont
 
     @Override
     public String getPreferenceKey() {
-        return KEY_ONE;
+        return KEY_GROUP;
     }
 
     @Override

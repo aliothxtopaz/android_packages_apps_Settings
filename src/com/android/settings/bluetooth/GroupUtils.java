@@ -362,6 +362,7 @@ public class GroupUtils {
                 loge("isAllGroupsFilled not last group");
                 return;
             }
+            group.setVisible(true);
             int size = group.getPreferenceCount();
             if (D) {
                 Log.d(TAG, "isAllGroupsFilled size " + size);

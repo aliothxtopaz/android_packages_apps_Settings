@@ -19,6 +19,7 @@ package com.android.settings.ashes;
 import android.os.Bundle;
 import android.os.SystemProperties;
 import android.provider.Settings;
+import android.util.Log;
 
 import androidx.preference.SwitchPreference;
 
@@ -34,11 +35,17 @@ import com.android.settingslib.search.SearchIndexable;
 @SearchIndexable
 public class AshesOnFireSettings extends SettingsPreferenceFragment {
 
+    private static final String TAG = "AshesOnFire";
     private static final String KEY_GAMES_SPOOF = "persist.sys.pixelprops.games";
 
     @Override
-    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-        super.onCreatePreferences(savedInstanceState, rootKey);
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        // Use addPreferencesFromResource() like the other custom screens in this tree;
+        // overriding getPreferenceScreenResId() leaves the screen empty here.
+        addPreferencesFromResource(R.xml.ashes_on_fire);
+        Log.i(TAG, "Ashes on Fire created");
 
         bindSystemSwitch(Settings.System.VOLUME_ROCKER_WAKE, 0);
         bindSystemSwitch(Settings.System.VOLUME_PANEL_ON_LEFT, 0);
@@ -58,17 +65,15 @@ public class AshesOnFireSettings extends SettingsPreferenceFragment {
 
     private void bindSystemSwitch(String key, int defaultValue) {
         SwitchPreference preference = findPreference(key);
-        if (preference == null) return;
+        if (preference == null) {
+            Log.w(TAG, "Missing preference " + key);
+            return;
+        }
         preference.setChecked(Settings.System.getInt(getContentResolver(), key, defaultValue) != 0);
         preference.setOnPreferenceChangeListener((pref, value) -> {
             Settings.System.putInt(getContentResolver(), key, (Boolean) value ? 1 : 0);
             return true;
         });
-    }
-
-    @Override
-    public int getPreferenceScreenResId() {
-        return R.xml.ashes_on_fire;
     }
 
     @Override

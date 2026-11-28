@@ -52,6 +52,9 @@ public class AshesOnFireSettings extends SettingsPreferenceFragment {
         bindSystemSwitch(Settings.System.DOUBLE_TAP_SLEEP_GESTURE, 1);
         bindSystemSwitch(Settings.System.NOTIFICATION_SOUND_VIB_SCREEN_ON, 1);
         bindSystemSwitch(Settings.System.NOTIFICATION_GUTS_KILL_APP_BUTTON, 0);
+        bindSystemSwitch(Settings.System.HAPTIC_QS_PULLDOWN, 0);
+        bindSystemSwitch(Settings.System.HAPTIC_VOLUME, 0);
+        bindSystemSwitch(Settings.System.HAPTIC_BRIGHTNESS, 0);
 
         SwitchPreference games = findPreference(KEY_GAMES_SPOOF);
         if (games != null) {

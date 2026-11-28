@@ -25,12 +25,14 @@
         android:title="@string/ashes_category_buttons">
 
         <SwitchPreference
+            android:icon="@drawable/ic_ashes_volume_wake"
             android:key="volume_rocker_wake"
             android:title="@string/volume_rocker_wake_title"
             android:summary="@string/volume_rocker_wake_summary"
             android:persistent="false" />
 
         <SwitchPreference
+            android:icon="@drawable/ic_ashes_volume_panel"
             android:key="volume_panel_on_left"
             android:title="@string/volume_panel_on_left_title"
             android:summary="@string/volume_panel_on_left_summary"
@@ -42,6 +44,7 @@
         android:title="@string/ashes_category_status_bar">
 
         <SwitchPreference
+            android:icon="@drawable/ic_ashes_double_tap_sleep"
             android:key="double_tap_sleep_gesture"
             android:title="@string/double_tap_sleep_title"
             android:summary="@string/double_tap_sleep_summary"
@@ -53,15 +56,43 @@
         android:title="@string/ashes_category_notifications">
 
         <SwitchPreference
+            android:icon="@drawable/ic_ashes_notification_alert"
             android:key="notification_sound_vib_screen_on"
             android:title="@string/notification_sound_vib_screen_on_title"
             android:summary="@string/notification_sound_vib_screen_on_summary"
             android:persistent="false" />
 
         <SwitchPreference
+            android:icon="@drawable/ic_ashes_kill_app"
             android:key="notification_guts_kill_app_button"
             android:title="@string/notification_guts_kill_app_title"
             android:summary="@string/notification_guts_kill_app_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ashes_category_haptics"
+        android:title="@string/ashes_category_haptics">
+
+        <SwitchPreference
+            android:icon="@drawable/ic_ashes_qs_haptics"
+            android:key="haptic_qs_pulldown"
+            android:title="@string/haptic_qs_pulldown_title"
+            android:summary="@string/haptic_qs_pulldown_summary"
+            android:persistent="false" />
+
+        <SwitchPreference
+            android:icon="@drawable/ic_ashes_volume_haptics"
+            android:key="haptic_volume"
+            android:title="@string/haptic_volume_title"
+            android:summary="@string/haptic_volume_summary"
+            android:persistent="false" />
+
+        <SwitchPreference
+            android:icon="@drawable/ic_ashes_brightness"
+            android:key="haptic_brightness"
+            android:title="@string/haptic_brightness_title"
+            android:summary="@string/haptic_brightness_summary"
             android:persistent="false" />
     </PreferenceCategory>
 
@@ -70,6 +101,7 @@
         android:title="@string/ashes_category_gaming">
 
         <SwitchPreference
+            android:icon="@drawable/ic_ashes_gaming"
             android:key="persist.sys.pixelprops.games"
             android:title="@string/games_spoof_title"
             android:summary="@string/games_spoof_summary"

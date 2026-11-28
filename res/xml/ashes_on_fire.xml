@@ -50,6 +50,13 @@
             android:title="@string/double_tap_sleep_lockscreen_title"
             android:summary="@string/double_tap_sleep_lockscreen_summary"
             android:persistent="false" />
+
+        <SwitchPreference
+            android:icon="@drawable/ic_ashes_split_shade"
+            android:key="qs_split_shade"
+            android:title="@string/qs_split_shade_title"
+            android:summary="@string/qs_split_shade_summary"
+            android:persistent="false" />
     </PreferenceCategory>
 
     <PreferenceCategory

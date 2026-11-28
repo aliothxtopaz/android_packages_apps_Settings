@@ -132,9 +132,13 @@ public class GroupConnectedBluetoothDevicesController extends BasePreferenceCont
 
         // The group categories are placeholders until a device is added; an empty
         // category still draws its dividers, which shows up as a striped area.
-        mPreferenceGroup.setVisible(false);
+        if (mPreferenceGroup != null) {
+            mPreferenceGroup.setVisible(false);
+        }
         for (GroupPreferenceCategory group : mGroupList) {
-            group.setVisible(false);
+            if (group != null) {
+                group.setVisible(false);
+            }
         }
 
         if (isAvailable()) {

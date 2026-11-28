@@ -141,13 +141,13 @@ public class GroupUtils {
 
     public GroupUtils(Context ctx) {
         mCtx = ctx;
-        mCacheDeviceNamanger = Utils.getLocalBtManager(mCtx).getCachedDeviceManager();
-        isGroupEnabled();
         mLocalBluetoothManager = Utils.getLocalBtManager(mCtx);
         if (mLocalBluetoothManager == null) {
             Log.e(TAG, "Bluetooth is not supported on this device");
             return;
         }
+        mCacheDeviceNamanger = mLocalBluetoothManager.getCachedDeviceManager();
+        isGroupEnabled();
         mProfileManager = mLocalBluetoothManager.getProfileManager();
         mBCProfile = mProfileManager.getBCProfile();
     }
@@ -157,10 +157,12 @@ public class GroupUtils {
         int groupId = -1;
         if (preference instanceof BluetoothDevicePreference) {
             dev = ((BluetoothDevicePreference) preference).getBluetoothDevice();
-            groupId = getGroupId(dev);
+            if (dev != null) {
+                groupId = getGroupId(dev);
+            }
         }
         if (groupId == -1) {
-            loge("group id not found " + dev.getAddress());
+            loge("group id not found " + (dev != null ? dev.getAddress() : preference));
         }
         return groupId;
     }
@@ -211,7 +213,7 @@ public class GroupUtils {
         GroupPreferenceCategory group = null;
         for (int i = 0; i< groupList.size() - 1; i++) {
             GroupPreferenceCategory tempGroup = groupList.get(i);
-            if (tempGroup.getPreferenceCount() == 0) {
+            if (tempGroup != null && tempGroup.getPreferenceCount() == 0) {
                 group = tempGroup;
                 break;
             }
@@ -224,6 +226,7 @@ public class GroupUtils {
         GroupPreferenceCategory group = null;
         int groupId = getGroupId(preference);
         for (GroupPreferenceCategory tempGroup : mGroupList) {
+            if (tempGroup == null) continue;
             int val = tempGroup.getGroupId();
             if (groupId == val) {
                 group = tempGroup;
@@ -300,7 +303,13 @@ public class GroupUtils {
         GroupPreferenceCategory group = getExistingGroup(listCategories, preference);
         if (group == null) {
             loge("removePreference group null ");
-            removePreference(listCategories.get(listCategories.size()-1), preference);
+            if (!listCategories.isEmpty()) {
+                GroupPreferenceCategory last =
+                        listCategories.get(listCategories.size() - 1);
+                if (last != null) {
+                    removePreference(last, preference);
+                }
+            }
             return;
         }
         group.removePreference(preference);
@@ -351,6 +360,7 @@ public class GroupUtils {
 	*/
     private void isAllGroupsFilled(ArrayList<GroupPreferenceCategory> listCategories,
             GroupBluetoothSettingsPreference preference) {
+        if (listCategories.isEmpty()) return;
         boolean isFilled = isAllFilled(-1, listCategories);
         GroupPreferenceCategory group = listCategories.get(listCategories.size() - 1);
         if (isFilled) {

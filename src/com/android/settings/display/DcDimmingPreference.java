@@ -42,14 +42,30 @@ public class DcDimmingPreference extends TwoTargetPreference {
     private Switch mSwitch;
     private boolean mChecked;
     private final DcDimmingManager mDcDimmingManager;
+    private SettingsObserver mSettingsObserver;
 
     public DcDimmingPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         mDcDimmingManager = (DcDimmingManager) context.getSystemService(Context.DC_DIM_SERVICE);
         if (mDcDimmingManager != null && mDcDimmingManager.isAvailable()) {
-            SettingsObserver settingsObserver = new SettingsObserver(new Handler());
-            settingsObserver.observe();
+            mSettingsObserver = new SettingsObserver(new Handler());
         }
+    }
+
+    @Override
+    public void onAttached() {
+        super.onAttached();
+        if (mSettingsObserver != null) {
+            mSettingsObserver.observe();
+        }
+    }
+
+    @Override
+    public void onDetached() {
+        if (mSettingsObserver != null) {
+            mSettingsObserver.stop();
+        }
+        super.onDetached();
     }
 
     @Override
@@ -126,11 +142,14 @@ public class DcDimmingPreference extends TwoTargetPreference {
 
     private class SettingsObserver extends ContentObserver {
 
+        private boolean mObserving;
+
         SettingsObserver(Handler handler) {
             super(handler);
         }
 
         void observe() {
+            if (mObserving) return;
             ContentResolver resolver = getContext().getContentResolver();
             resolver.registerContentObserver(Settings.System.getUriFor(
                     Settings.System.DC_DIMMING_AUTO_MODE), false, this,
@@ -138,6 +157,13 @@ public class DcDimmingPreference extends TwoTargetPreference {
             resolver.registerContentObserver(Settings.System.getUriFor(
                     Settings.System.DC_DIMMING_STATE), false, this,
                     UserHandle.USER_ALL);
+            mObserving = true;
+        }
+
+        void stop() {
+            if (!mObserving) return;
+            getContext().getContentResolver().unregisterContentObserver(this);
+            mObserving = false;
         }
 
         @Override

@@ -117,4 +117,23 @@
             android:persistent="false" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="ashes_category_weather"
+        android:title="@string/ashes_category_weather">
+
+        <SwitchPreference
+            android:icon="@drawable/ic_ashes_weather"
+            android:key="lockscreen_weather_enabled"
+            android:title="@string/lockscreen_weather_title"
+            android:summary="@string/lockscreen_weather_summary"
+            android:persistent="false" />
+
+        <Preference
+            android:icon="@drawable/ic_ashes_weather"
+            android:key="omnijaws_settings"
+            android:title="@string/omnijaws_settings_title"
+            android:summary="@string/omnijaws_settings_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
 </PreferenceScreen>

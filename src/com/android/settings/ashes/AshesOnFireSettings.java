@@ -16,11 +16,14 @@
 
 package com.android.settings.ashes;
 
+import android.content.ComponentName;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.SystemProperties;
 import android.provider.Settings;
 import android.util.Log;
 
+import androidx.preference.Preference;
 import androidx.preference.SwitchPreference;
 
 import com.android.internal.logging.nano.MetricsProto;
@@ -37,6 +40,7 @@ public class AshesOnFireSettings extends SettingsPreferenceFragment {
 
     private static final String TAG = "AshesOnFire";
     private static final String KEY_GAMES_SPOOF = "persist.sys.pixelprops.games";
+    private static final String KEY_OMNIJAWS_SETTINGS = "omnijaws_settings";
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -56,6 +60,8 @@ public class AshesOnFireSettings extends SettingsPreferenceFragment {
         bindSystemSwitch(Settings.System.HAPTIC_QS_PULLDOWN, 0);
         bindSystemSwitch(Settings.System.HAPTIC_VOLUME, 0);
         bindSystemSwitch(Settings.System.HAPTIC_BRIGHTNESS, 0);
+        bindSecureSwitch(Settings.Secure.LOCK_SCREEN_WEATHER_ENABLED, 1);
+        bindWeatherSettings();
 
         SwitchPreference games = findPreference(KEY_GAMES_SPOOF);
         if (games != null) {
@@ -87,6 +93,36 @@ public class AshesOnFireSettings extends SettingsPreferenceFragment {
         preference.setOnPreferenceChangeListener((pref, value) -> {
             final int stored = ((Boolean) value != inverted) ? 1 : 0;
             Settings.System.putInt(getContentResolver(), key, stored);
+            return true;
+        });
+    }
+
+    private void bindSecureSwitch(String key, int defaultValue) {
+        SwitchPreference preference = findPreference(key);
+        if (preference == null) {
+            Log.w(TAG, "Missing preference " + key);
+            return;
+        }
+        preference.setChecked(Settings.Secure.getInt(getContentResolver(), key, defaultValue) != 0);
+        preference.setOnPreferenceChangeListener((pref, value) -> {
+            Settings.Secure.putInt(getContentResolver(), key, (Boolean) value ? 1 : 0);
+            return true;
+        });
+    }
+
+    private void bindWeatherSettings() {
+        Preference preference = findPreference(KEY_OMNIJAWS_SETTINGS);
+        if (preference == null) {
+            return;
+        }
+        Intent intent = new Intent().setComponent(new ComponentName(
+                "org.omnirom.omnijaws", "org.omnirom.omnijaws.SettingsActivity"));
+        if (getContext().getPackageManager().resolveActivity(intent, 0) == null) {
+            preference.setVisible(false);
+            return;
+        }
+        preference.setOnPreferenceClickListener(pref -> {
+            startActivity(intent);
             return true;
         });
     }

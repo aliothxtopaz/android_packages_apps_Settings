@@ -49,4 +49,11 @@
     <!-- Gaming -->
     <string name="games_spoof_title">Game spoofing</string>
     <string name="games_spoof_summary">Report a supported device model to known games</string>
+
+    <!-- Weather -->
+    <string name="ashes_category_weather">Weather</string>
+    <string name="lockscreen_weather_title">Show weather in At a Glance and on the lock screen</string>
+    <string name="lockscreen_weather_summary">Display current conditions from OmniJaws under the clock</string>
+    <string name="omnijaws_settings_title">Weather provider settings</string>
+    <string name="omnijaws_settings_summary">Enable OmniJaws, choose units and set a location</string>
 </resources>

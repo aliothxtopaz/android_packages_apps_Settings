@@ -25,6 +25,7 @@
     <string name="keywords_qs_split_shade">split shade, notification shade, quick settings, landscape, two column</string>
     <string name="keywords_hide_screen_capture_status">screenshot, screen record, screen cast, recording, privacy</string>
     <string name="keywords_notification_sound_vib_screen_on">notification, sound, vibration, alert, screen on, mute</string>
+    <string name="keywords_compact_heads_up">heads up, hun, compact, popup, banner, intrusive</string>
     <string name="keywords_haptic_feedback">haptic, vibration, buzz</string>
     <string name="keywords_games_spoof">game, spoof, device model, unban</string>
     <string name="keywords_lockscreen_weather">weather, at a glance, lock screen, temperature</string>
@@ -52,6 +53,8 @@
     <!-- Notifications -->
     <string name="notification_sound_vib_screen_on_title">Alert only when screen is off</string>
     <string name="notification_sound_vib_screen_on_summary">Mute notification sound and vibration while the screen is on</string>
+    <string name="compact_heads_up_title">Compact heads-up notifications</string>
+    <string name="compact_heads_up_summary">Show heads-up notifications in a smaller style with fewer icons</string>
 
     <!-- Gaming -->
     <string name="games_spoof_title">Game spoofing</string>

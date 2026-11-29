@@ -84,6 +84,14 @@
             android:persistent="false"
             settings:keywords="@string/keywords_notification_sound_vib_screen_on" />
 
+        <SwitchPreference
+            android:icon="@drawable/ic_ashes_notification_alert"
+            android:key="compact_heads_up"
+            android:title="@string/compact_heads_up_title"
+            android:summary="@string/compact_heads_up_summary"
+            android:persistent="false"
+            settings:keywords="@string/keywords_compact_heads_up" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

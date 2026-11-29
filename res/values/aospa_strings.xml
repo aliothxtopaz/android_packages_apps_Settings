@@ -261,8 +261,6 @@
     <string name="longpress_to_clipboard">Long-press to copy</string>
 
     <!-- Quick Settings quick pulldown -->
-    <string name="quick_settings_quick_pull_down_title">Quick QS pulldown</string>
-    <string name="quick_settings_quick_pull_down_summary">Pull down statusbar from right side to expand quick settings</string>
 
     <!-- Pocket mode -->
     <string name="proximity_wake_title">Prevent accidental wake-up</string>

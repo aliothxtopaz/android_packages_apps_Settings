@@ -29,41 +29,47 @@
             android:key="volume_rocker_wake"
             android:title="@string/volume_rocker_wake_title"
             android:summary="@string/volume_rocker_wake_summary"
-            android:persistent="false" />
-
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="ashes_category_status_bar"
-        android:title="@string/ashes_category_status_bar">
+            android:persistent="false"
+            settings:keywords="@string/keywords_volume_rocker_wake" />
 
         <SwitchPreference
             android:icon="@drawable/ic_ashes_double_tap_sleep"
             android:key="double_tap_sleep_gesture"
             android:title="@string/double_tap_sleep_title"
             android:summary="@string/double_tap_sleep_summary"
-            android:persistent="false" />
+            android:persistent="false"
+            settings:keywords="@string/keywords_double_tap_sleep" />
 
         <SwitchPreference
             android:icon="@drawable/ic_ashes_double_tap_sleep"
             android:key="double_tap_sleep_lockscreen"
             android:title="@string/double_tap_sleep_lockscreen_title"
             android:summary="@string/double_tap_sleep_lockscreen_summary"
-            android:persistent="false" />
+            android:persistent="false"
+            settings:keywords="@string/keywords_double_tap_sleep_lockscreen" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ashes_category_display"
+        android:title="@string/ashes_category_display">
 
         <SwitchPreference
             android:icon="@drawable/ic_ashes_split_shade"
             android:key="qs_split_shade"
             android:title="@string/qs_split_shade_title"
             android:summary="@string/qs_split_shade_summary"
-            android:persistent="false" />
+            android:persistent="false"
+            settings:keywords="@string/keywords_qs_split_shade" />
 
         <SwitchPreference
             android:icon="@drawable/ic_ashes_screen_capture"
             android:key="hide_screen_capture_status"
             android:title="@string/hide_screen_capture_status_title"
             android:summary="@string/hide_screen_capture_status_summary"
-            android:persistent="false" />
+            android:persistent="false"
+            settings:keywords="@string/keywords_hide_screen_capture_status" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -75,7 +81,8 @@
             android:key="notification_sound_vib_screen_on"
             android:title="@string/notification_sound_vib_screen_on_title"
             android:summary="@string/notification_sound_vib_screen_on_summary"
-            android:persistent="false" />
+            android:persistent="false"
+            settings:keywords="@string/keywords_notification_sound_vib_screen_on" />
 
     </PreferenceCategory>
 
@@ -88,21 +95,25 @@
             android:key="haptic_qs_pulldown"
             android:title="@string/haptic_qs_pulldown_title"
             android:summary="@string/haptic_qs_pulldown_summary"
-            android:persistent="false" />
+            android:persistent="false"
+            settings:keywords="@string/keywords_haptic_feedback" />
 
         <SwitchPreference
             android:icon="@drawable/ic_ashes_volume_haptics"
             android:key="haptic_volume"
             android:title="@string/haptic_volume_title"
             android:summary="@string/haptic_volume_summary"
-            android:persistent="false" />
+            android:persistent="false"
+            settings:keywords="@string/keywords_haptic_feedback" />
 
         <SwitchPreference
             android:icon="@drawable/ic_ashes_brightness"
             android:key="haptic_brightness"
             android:title="@string/haptic_brightness_title"
             android:summary="@string/haptic_brightness_summary"
-            android:persistent="false" />
+            android:persistent="false"
+            settings:keywords="@string/keywords_haptic_feedback" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -114,7 +125,9 @@
             android:key="persist.sys.pixelprops.games"
             android:title="@string/games_spoof_title"
             android:summary="@string/games_spoof_summary"
-            android:persistent="false" />
+            android:persistent="false"
+            settings:keywords="@string/keywords_games_spoof" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -126,14 +139,17 @@
             android:key="lockscreen_weather_enabled"
             android:title="@string/lockscreen_weather_title"
             android:summary="@string/lockscreen_weather_summary"
-            android:persistent="false" />
+            android:persistent="false"
+            settings:keywords="@string/keywords_lockscreen_weather" />
 
         <Preference
             android:icon="@drawable/ic_ashes_weather"
             android:key="omnijaws_settings"
             android:title="@string/omnijaws_settings_title"
             android:summary="@string/omnijaws_settings_summary"
-            android:persistent="false" />
+            android:persistent="false"
+            settings:keywords="@string/keywords_omnijaws_settings" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>

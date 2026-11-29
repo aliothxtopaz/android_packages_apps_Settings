@@ -16,17 +16,24 @@
 -->
 <resources>
     <string name="ashes_on_fire_title">Ashes on Fire</string>
-    <string name="ashes_on_fire_summary">Buttons, status bar, notifications and gaming tweaks</string>
+    <string name="ashes_on_fire_summary">Buttons, gestures, display, notifications, haptics and gaming tweaks</string>
     <string name="keywords_ashes_on_fire">ashes, powerhub, gestures, buttons, notifications, gaming</string>
 
-    <string name="ashes_category_buttons">Buttons</string>
-    <string name="ashes_category_buttons_summary">Volume keys, panel position and cursor control</string>
-    <string name="ashes_category_status_bar">Status bar</string>
-    <string name="ashes_category_status_bar_summary">Clock, battery, indicators and gestures</string>
+    <string name="keywords_volume_rocker_wake">volume keys, wake, screen on, buttons</string>
+    <string name="keywords_double_tap_sleep">double tap, dt2s, sleep, screen off, status bar</string>
+    <string name="keywords_double_tap_sleep_lockscreen">double tap, dt2s, sleep, screen off, lock screen</string>
+    <string name="keywords_qs_split_shade">split shade, notification shade, quick settings, landscape, two column</string>
+    <string name="keywords_hide_screen_capture_status">screenshot, screen record, screen cast, recording, privacy</string>
+    <string name="keywords_notification_sound_vib_screen_on">notification, sound, vibration, alert, screen on, mute</string>
+    <string name="keywords_haptic_feedback">haptic, vibration, buzz</string>
+    <string name="keywords_games_spoof">game, spoof, device model, unban</string>
+    <string name="keywords_lockscreen_weather">weather, at a glance, lock screen, temperature</string>
+    <string name="keywords_omnijaws_settings">weather provider, location, units, omni</string>
+
+    <string name="ashes_category_buttons">Buttons and gestures</string>
+    <string name="ashes_category_display">Display</string>
     <string name="ashes_category_notifications">Notifications</string>
-    <string name="ashes_category_notifications_summary">Heads-up, alerting and notification actions</string>
     <string name="ashes_category_gaming">Gaming</string>
-    <string name="ashes_category_gaming_summary">Per-game spoofing and tools</string>
 
     <!-- Buttons -->
     <string name="volume_rocker_wake_title">Volume keys wake device</string>
@@ -40,7 +47,7 @@
     <string name="qs_split_shade_title">Split notification shade</string>
     <string name="qs_split_shade_summary">Show Quick Settings on the left and notifications on the right</string>
     <string name="hide_screen_capture_status_title">Hide screen capture status</string>
-    <string name="hide_screen_capture_status_summary">Hide the screen record icon and the screen capture privacy chip</string>
+    <string name="hide_screen_capture_status_summary">Keep apps from detecting a screen recording or cast, and hide its indicator</string>
 
     <!-- Notifications -->
     <string name="notification_sound_vib_screen_on_title">Alert only when screen is off</string>

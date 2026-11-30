@@ -171,17 +171,19 @@ public class SpoofingSettings extends SettingsPreferenceFragment
         }
     }
 
+    private static final String[] KNOWN_PIF_KEYS = {
+            "BRAND", "DEVICE", "MANUFACTURER", "MODEL", "PRODUCT", "FINGERPRINT",
+            "ID", "INCREMENTAL", "HARDWARE", "RELEASE", "SECURITY_PATCH",
+            "DEVICE_INITIAL_SDK_INT", "FIRST_API_LEVEL", "SDK_INT", "TAGS", "TYPE"
+    };
+
     private void showPropertiesDialog() {
         StringBuilder properties = new StringBuilder();
         try {
             JSONObject jsonObject = new JSONObject();
-            String[] keys = {
-                    "BRAND", "DEVICE", "MANUFACTURER", "MODEL", "PRODUCT", "FINGERPRINT",
-                    "ID", "HARDWARE", "SECURITY_PATCH", "DEVICE_INITIAL_SDK_INT"
-            };
-            for (String key : keys) {
+            for (String key : KNOWN_PIF_KEYS) {
                 String value = SystemProperties.get(PIHOOKS_PREFIX + key, null);
-                if (value != null) {
+                if (value != null && !value.isEmpty()) {
                     jsonObject.put(key, value);
                 }
             }
@@ -230,6 +232,9 @@ public class SpoofingSettings extends SettingsPreferenceFragment
     }
 
     private void applyPifJson(String json) throws Exception {
+        for (String key : KNOWN_PIF_KEYS) {
+            SystemProperties.set(PIHOOKS_PREFIX + key, "");
+        }
         JSONObject jsonObject = new JSONObject(json);
         for (Iterator<String> it = jsonObject.keys(); it.hasNext(); ) {
             String key = it.next();
@@ -238,6 +243,12 @@ public class SpoofingSettings extends SettingsPreferenceFragment
             // Accept the VERSION.-prefixed form used by the certification JSON.
             if (key.startsWith("VERSION.")) {
                 SystemProperties.set(PIHOOKS_PREFIX + key.substring("VERSION.".length()), value);
+            } else if ("FIRST_API_LEVEL".equals(key)
+                    && !jsonObject.has("DEVICE_INITIAL_SDK_INT")) {
+                SystemProperties.set(PIHOOKS_PREFIX + "DEVICE_INITIAL_SDK_INT", value);
+            } else if ("DEVICE_INITIAL_SDK_INT".equals(key)
+                    && !jsonObject.has("FIRST_API_LEVEL")) {
+                SystemProperties.set(PIHOOKS_PREFIX + "FIRST_API_LEVEL", value);
             }
         }
     }

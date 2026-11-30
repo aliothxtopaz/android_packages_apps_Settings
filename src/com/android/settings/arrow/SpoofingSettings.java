@@ -231,8 +231,16 @@ public class SpoofingSettings extends SettingsPreferenceFragment
         mHandler.postDelayed(this::showRebootDialog, 1250);
     }
 
+    private static final String[] LEGACY_VERSION_PIF_KEYS = {
+            "VERSION.DEVICE_INITIAL_SDK_INT", "VERSION.RELEASE", "VERSION.SECURITY_PATCH",
+            "VERSION.INCREMENTAL", "VERSION.SDK_INT"
+    };
+
     private void applyPifJson(String json) throws Exception {
         for (String key : KNOWN_PIF_KEYS) {
+            SystemProperties.set(PIHOOKS_PREFIX + key, "");
+        }
+        for (String key : LEGACY_VERSION_PIF_KEYS) {
             SystemProperties.set(PIHOOKS_PREFIX + key, "");
         }
         JSONObject jsonObject = new JSONObject(json);

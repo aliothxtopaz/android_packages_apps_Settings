@@ -22,7 +22,6 @@
     <string name="keywords_volume_rocker_wake">volume keys, wake, screen on, buttons</string>
     <string name="keywords_double_tap_sleep">double tap, dt2s, sleep, screen off, status bar</string>
     <string name="keywords_double_tap_sleep_lockscreen">double tap, dt2s, sleep, screen off, lock screen</string>
-    <string name="keywords_qs_split_shade">split shade, notification shade, quick settings, landscape, two column</string>
     <string name="keywords_hide_screen_capture_status">screenshot, screen record, screen cast, recording, privacy</string>
     <string name="keywords_notification_sound_vib_screen_on">notification, sound, vibration, alert, screen on, mute</string>
     <string name="keywords_compact_heads_up">heads up, hun, compact, popup, banner, intrusive</string>
@@ -45,8 +44,6 @@
     <string name="double_tap_sleep_summary">Double tap the status bar to turn the screen off</string>
     <string name="double_tap_sleep_lockscreen_title">Double tap lock screen to sleep</string>
     <string name="double_tap_sleep_lockscreen_summary">Double tap the lock screen to turn the screen off</string>
-    <string name="qs_split_shade_title">Split notification shade</string>
-    <string name="qs_split_shade_summary">Show Quick Settings on the left and notifications on the right</string>
     <string name="hide_screen_capture_status_title">Hide screen capture status</string>
     <string name="hide_screen_capture_status_summary">Keep apps from detecting a screen recording or cast, and hide its indicator</string>
 

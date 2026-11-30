@@ -55,14 +55,6 @@
         android:title="@string/ashes_category_display">
 
         <SwitchPreference
-            android:icon="@drawable/ic_ashes_split_shade"
-            android:key="qs_split_shade"
-            android:title="@string/qs_split_shade_title"
-            android:summary="@string/qs_split_shade_summary"
-            android:persistent="false"
-            settings:keywords="@string/keywords_qs_split_shade" />
-
-        <SwitchPreference
             android:icon="@drawable/ic_ashes_screen_capture"
             android:key="hide_screen_capture_status"
             android:title="@string/hide_screen_capture_status_title"
